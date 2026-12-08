@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#065f46">
+<title>Green Zone Cafeteria — Udhar &amp; Jamma Khata</title>
+<style>
+  :root {
+    --emerald-950: #022c22;
+    --emerald-900: #064e3b;
+    --emerald-800: #065f46;
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-500: #10b981;
+    --emerald-100: #d1fae5;
+    --emerald-50: #ecfdf5;
+    --red-700: #b91c1c;
+    --red-600: #dc2626;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --amber-700: #b45309;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--slate-100);
+    color: var(--slate-900);
+    padding-bottom: 90px;
+  }
+  button, input, select { font-family: inherit; touch-action: manipulation; }
+  .header {
+    background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+    color: #fff;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+  }
+  .brand h1 { margin: 0; font-size: 17px; font-weight: 800; }
+  .brand p { margin: 2px 0 0; font-size: 11px; color: var(--emerald-100); }
+  .header-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill-btn {
+    background: rgba(255,255,255,0.16); color: #fff;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .pill-btn.amber { background: #d97706; border-color: #f59e0b; }
+
+  .summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .sum-card {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 8px 10px;
+  }
+  .sum-card span { display: block; font-size: 10px; text-transform: uppercase; color: var(--emerald-100); font-weight: 600; }
+  .sum-card strong { display: block; font-size: 14px; margin-top: 2px; font-weight: 800; }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 12px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.07); border: 1px solid var(--slate-200);
+  }
+  .card-title {
+    margin: 0 0 10px; font-size: 14px; font-weight: 800; color: var(--slate-800);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .type-btn {
+    padding: 11px 10px; border-radius: 10px; border: 2px solid var(--slate-200);
+    background: var(--slate-50); font-weight: 800; font-size: 13px; cursor: pointer; color: var(--slate-700);
+  }
+  .type-btn.active-udhar { background: var(--red-50); border-color: var(--red-600); color: var(--red-700); }
+  .type-btn.active-jamma { background: var(--emerald-50); border-color: var(--emerald-600); color: var(--emerald-800); }
+
+  .cal-box {
+    background: var(--slate-50); border: 1.5px solid var(--slate-200);
+    border-radius: 12px; padding: 10px; margin-bottom: 12px;
+  }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+  .cal-month-title { font-size: 14px; font-weight: 800; color: var(--emerald-900); }
+  .cal-weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    text-align: center; font-size: 10px; font-weight: 800; color: var(--slate-500); margin-bottom: 4px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-day {
+    min-height: 36px; border-radius: 8px; border: 1px solid var(--slate-200);
+    background: #fff; font-size: 13px; font-weight: 800; color: var(--slate-800);
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 2px;
+  }
+  .cal-day.empty { background: transparent; border: none; cursor: default; }
+  .cal-day.today { border-color: var(--emerald-600); color: var(--emerald-800); }
+  .cal-day.selected { background: var(--emerald-700); color: #fff; border-color: var(--emerald-800); }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: #d97706; margin-top: 2px; }
+  .cal-day.selected .cal-dot { background: #fde68a; }
+
+  .selected-date-pill {
+    background: var(--emerald-50); border: 1px solid var(--emerald-500); color: var(--emerald-900);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; margin-top: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group { margin-bottom: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 10px 11px; border: 1.5px solid var(--slate-300);
+    border-radius: 10px; font-size: 14px; background: #fff; color: var(--slate-900);
+  }
+  .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--emerald-600); }
+
+  .merge-banner {
+    display: none; background: var(--amber-50); border: 1.5px solid #f59e0b;
+    border-radius: 10px; padding: 10px; margin-bottom: 10px;
+  }
+  .merge-banner.show { display: block; }
+  .merge-banner p { margin: 0 0 8px; font-size: 12px; color: #92400e; font-weight: 700; }
+  .merge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .btn {
+    padding: 11px 14px; border: none; border-radius: 10px; font-weight: 800; font-size: 13px;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--emerald-700); color: #fff; width: 100%; font-size: 14px; }
+  .btn-red { background: var(--red-600); color: #fff; }
+  .btn-amber { background: #d97706; color: #fff; }
+  .btn-dark { background: var(--slate-800); color: #fff; }
+  .btn-outline { background: #fff; color: var(--slate-800); border: 1.5px solid var(--slate-300); }
+  .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: var(--slate-200); padding: 4px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .tab-btn {
+    padding: 9px 6px; border: none; border-radius: 9px; background: transparent;
+    font-size: 12px; font-weight: 800; color: var(--slate-600); cursor: pointer;
+  }
+  .tab-btn.active { background: #fff; color: var(--emerald-800); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+  .az-strip { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 8px; margin-bottom: 8px; }
+  .az-btn {
+    min-width: 32px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--slate-300);
+    background: var(--slate-50); font-size: 11px; font-weight: 800; color: var(--slate-700); cursor: pointer; flex-shrink: 0;
+  }
+  .az-btn.active { background: var(--emerald-700); color: #fff; border-color: var(--emerald-700); }
+
+  .cust-card {
+    border: 1px solid var(--slate-200); border-radius: 12px; padding: 12px;
+    margin-bottom: 10px; background: var(--slate-50);
+  }
+  .cust-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .cust-name { font-size: 15px; font-weight: 800; color: var(--slate-900); cursor: pointer; text-decoration: underline; text-decoration-color: var(--emerald-500); }
+  .cust-meta { font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+  .badge-baki { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+  .badge-due { background: var(--red-100); color: var(--red-700); }
+  .badge-clear { background: var(--emerald-100); color: var(--emerald-800); }
+
+  .cust-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0;
+    background: #fff; padding: 7px; border-radius: 8px; border: 1px solid var(--slate-200); font-size: 11px;
+  }
+  .cust-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .ledger-row {
+    background: #fff; border: 1px solid var(--slate-200); border-left: 4px solid var(--red-600);
+    border-radius: 10px; padding: 10px; margin-bottom: 8px;
+  }
+  .ledger-row.jamma { border-left-color: var(--emerald-600); }
+  .ledger-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ledger-amt { font-size: 14px; font-weight: 800; }
+  .ledger-amt.udhar { color: var(--red-700); }
+  .ledger-amt.jamma { color: var(--emerald-700); }
+  .ledger-item { font-size: 12px; color: var(--slate-700); margin: 4px 0 6px; background: var(--slate-50); padding: 5px 8px; border-radius: 6px; }
+  .ledger-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-500); }
+
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(2, 44, 34, 0.68);
+    z-index: 3000; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+    border-radius: 16px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--slate-200); padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .close-btn {
+    background: var(--slate-100); border: none; width: 32px; height: 32px;
+    border-radius: 8px; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+
+  #lockOverlay {
+    display: none; position: fixed; inset: 0;
+    background: linear-gradient(160deg, var(--emerald-950), var(--emerald-800));
+    z-index: 2000; align-items: center; justify-content: center; padding: 16px;
+  }
+  #lockOverlay.open { display: flex; }
+  .lock-card { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; text-align: center; }
+  .device-badge {
+    background: var(--emerald-50); border: 1.5px dashed var(--emerald-600); padding: 10px;
+    border-radius: 10px; font-family: monospace; font-size: 17px; font-weight: 800; color: var(--emerald-900); margin: 10px 0;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--slate-900); color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; z-index: 5000; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .toast.show { display: block; }
+
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lockOverlay">
+  <div class="lock-card">
+    <div style="font-size:34px;">🔒</div>
+    <h2 style="margin:6px 0 4px;color:#064e3b;">Green Zone Cafeteria</h2>
+    <p style="font-size:12px;color:#475569;margin:0 0 10px;">Yeh app device-locked hai. Apna Device ID Admin ko bhejein.</p>
+    <div style="font-size:11px;font-weight:700;color:#64748b;">IS PHONE KA UNIQUE DEVICE ID</div>
+    <div class="device-badge" id="lockDeviceId">DEV-0000-0000</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">
+      <button type="button" class="btn btn-outline btn-sm" id="btnCopyDevId">📋 Copy ID</button>
+      <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnWaDevId">📲 Admin WhatsApp</button>
+    </div>
+    <div class="form-group" style="text-align:left;">
+      <label>Admin Se Mili Activation Key (GZC-...)</label>
+      <input type="text" id="activationKeyInput" placeholder="GZC-XXXX-XXXX">
+    </div>
+    <button type="button" class="btn btn-primary" id="btnActivateKey">🔓 Verify &amp; Activate Phone</button>
+    <div style="margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:#64748b;">Owner / Admin Hai?</span>
+      <button type="button" class="btn btn-dark btn-sm" id="btnOpenAdminFromLock">🔐 Admin Panel</button>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">GZ</div>
+      <div>
+        <h1>Green Zone Cafeteria</h1>
+        <p id="headerSub">Udhar &amp; Jamma Digital Khata</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="pill-btn" id="btnCurrencyToggle">AED</button>
+      <button type="button" class="pill-btn" id="btnMonthlyPdf">📄 PDF</button>
+      <button type="button" class="pill-btn" id="btnMonthlyExcel">📊 Excel</button>
+      <button type="button" class="pill-btn" id="btnSafetyVault">🛡️ Safety</button>
+      <button type="button" class="pill-btn amber" id="btnOpenAdmin">🔐 Admin</button>
+    </div>
+  </div>
+  <div class="summary-strip">
+    <div class="sum-card">
+      <span>🔴 Total Udhar</span>
+      <strong id="sumUdhar">0.00 AED</strong>
+    </div>
+    <div class="sum-card">
+      <span>🟢 Total Jamma</span>
+      <strong id="sumJamma">0.00 AED</strong>
+    </div>
+    <div class="sum-card">
+      <span>⚖️ Net Baki</span>
+      <strong id="sumBaki">0.00 AED</strong>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="card-title">
+      <span>📅 Date Par Tap Karke Hisab Likhein</span>
+      <span id="entryCountBadge" style="font-size:11px;color:#047857;background:#d1fae5;padding:3px 8px;border-radius:12px;">0 Entries</span>
+    </div>
+
+    <div class="cal-box">
+      <div class="cal-head">
+        <button type="button" class="btn btn-outline btn-sm" id="btnPrevMonth">◀ Pichhla Month</button>
+        <span class="cal-month-title" id="calMonthLabel">December 2026</span>
+        <button type="button" class="btn btn-outline btn-sm" id="btnNextMonth">Agla Month ▶</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div class="cal-grid" id="entryCalGrid">
+        <!-- Fallback static dates replaced dynamically by JS -->
+      </div>
+      <div class="selected-date-pill">
+        <span>📌 Selected Date: <strong id="selectedDateDisplay">2026-12-07</strong></span>
+        <span id="selectedDateCount" style="font-size:11px;color:#047857;">0 Entries</span>
+      </div>
+    </div>
+
+    <div class="type-toggle">
+      <button type="button" class="type-btn active-udhar" id="btnTypeUdhar">🔴 UDHAR DIYA (+)</button>
+      <button type="button" class="type-btn" id="btnTypeJamma">🟢 PAISE JAMMA (-)</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Customer Ka Naam *</label>
+        <input type="text" id="inpName" list="customerDatalist" placeholder="Naam likhein...">
+        <datalist id="customerDatalist"></datalist>
+      </div>
+      <div class="form-group">
+        <label>Paise / Amount (<span class="curLabel">AED</span>) *</label>
+        <input type="number" step="0.01" id="inpAmount" placeholder="0.00">
+      </div>
+      <div class="form-group full">
+        <label>Saman / Note (Optional)</label>
+        <input type="text" id="inpItem" placeholder="Jaise: 2 chai, 1 shawarma">
+      </div>
+    </div>
+
+    <div class="merge-banner" id="sameDayBanner">
+      <p id="sameDayMsg">⚠️ Is customer ki is tarikh ki entry pehle se hai!</p>
+      <div class="merge-actions">
+        <button type="button" class="btn btn-amber btn-sm" id="btnMergeSave">➕ Usi Date Mein Add Karein</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnSeparateSave">📝 Alag Row Mein Likhein</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="btnSaveEntry">💾 Selected Date Mein Save Karein</button>
+  </section>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="searchTab">🔍 Search &amp; A-Z</button>
+    <button type="button" class="tab-btn" data-tab="registerTab">📋 Month Register</button>
+    <button type="button" class="tab-btn" data-tab="customersTab">👥 All Customers</button>
+  </div>
+
+  <section id="searchTab" class="card">
+    <div class="card-title">
+      <span>🔍 Customer Search &amp; Hisab</span>
+      <select id="sortOrderSelect" style="font-size:11px;padding:4px 8px;border-radius:8px;border:1px solid #cbd5e1;">
+        <option value="az">Sequence: A → Z</option>
+        <option value="za">Sequence: Z → A</option>
+        <option value="due">Highest Baki First</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="searchInput" placeholder="Customer ka naam ya saman search karein...">
+    </div>
+
+    <div class="az-strip" id="azStrip"></div>
+    <div id="liveCustomerCalc" style="display:none;background:#ecfdf5;border:1.5px solid #059669;border-radius:12px;padding:12px;margin-bottom:12px;"></div>
+    <div id="searchResultsContainer"></div>
+  </section>
+
+  <section id="registerTab" class="card" style="display:none;">
+    <div class="card-title">
+      <span>📋 Month Register (<span id="regMonthTitle">2026-12</span>)</span>
+      <button type="button" class="btn btn-outline btn-sm" id="btnShowAllMonthEntries">📋 Poora Month Dekhein</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnMonthComplete">✅ Month Complete &amp; Backup</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnRegPdf">📄 Monthly PDF</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnRegExcel">📊 Monthly Excel</button>
+    </div>
+    <div id="registerList"></div>
+  </section>
+
+  <section id="customersTab" class="card" style="display:none;">
+    <div class="card-title">
+      <span>👥 Customer-Wise Monthly Files</span>
+      <span id="custCountLabel" style="font-size:11px;color:#64748b;">0 Customers</span>
+    </div>
+    <div id="allCustomersList"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="editModal" style="z-index:4200;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>✏️ Entry Re-Edit Karein</h3>
+      <button type="button" class="close-btn" data-close="editModal">✕</button>
+    </div>
+    <input type="hidden" id="editEntryId">
+    <div class="type-toggle">
+      <button type="button" class="type-btn" id="editTypeUdhar">🔴 UDHAR (+)</button>
+      <button type="button" class="type-btn" id="editTypeJamma">🟢 JAMMA (-)</button>
+    </div>
+    <div class="form-group">
+      <label>Customer Ka Naam</label>
+      <input type="text" id="editName">
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Paise / Amount</label>
+        <input type="number" step="0.01" id="editAmount">
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="editDate">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Saman / Note</label>
+      <input type="text" id="editItem">
+    </div>
+    <div id="editHistoryBox" style="font-size:11px;color:#64748b;background:#f8fafc;padding:8px;border-radius:8px;margin-bottom:10px;"></div>
+    <button type="button" class="btn btn-primary" id="btnSaveEdit">💾 Save Changes</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="deleteModal" style="z-index:4300;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 style="color:#b91c1c;">⚠️ KHABARDAR! Delete Warning</h3>
+      <button type="button" class="close-btn" data-close="deleteModal">✕</button>
+    </div>
+    <p style="font-size:13px;color:#334155;margin-top:0;">
+      Aap niche di gayi entry delete karne ja rahe hain. Delete karne ke baad bhi yeh <strong>Trash Vault</strong> mein safe rahegi:
+    </p>
+    <div id="deletePreviewBox" style="background:#fef2f2;border:1px solid #fecaca;padding:10px;border-radius:10px;font-size:13px;margin-bottom:12px;"></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#b91c1c;margin-bottom:12px;cursor:pointer;">
+      <input type="checkbox" id="confirmDeleteCheck"> Haan, main is entry ko Trash Vault mein bhejna chahta hoon
+    </label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn btn-outline" data-close="deleteModal">Cancel</button>
+      <button type="button" class="btn btn-red" id="btnConfirmDelete" disabled>🗑️ Confirm Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="customerModal" style="z-index:3500;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="custModalTitle">📁 Customer File</h3>
+      <button type="button" class="close-btn" data-close="customerModal">✕</button>
+    </div>
+    <div id="custModalSummary" style="margin-bottom:10px;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnCustPdf">📄 Customer PDF Bill</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCustExcel">📊 Customer Excel</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCustWa">📲 WhatsApp Hisab</button>
+    </div>
+    <div id="custModalLedger"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="exportModal" style="z-index:4100;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="exportModalTitle">📄 Save &amp; Export File</h3>
+      <button type="button" class="close-btn" data-close="exportModal">✕</button>
+    </div>
+    <p style="font-size:12px;color:#475569;margin-top:0;">Neeche diye kisi bhi tareeke se file save ya share karein:</p>
+    <div style="display:grid;gap:8px;margin-bottom:12px;">
+      <a id="directDownloadLink" class="btn btn-primary" download="Green_Zone_Cafeteria.pdf" href="#">⬇️ Direct Download File</a>
+      <button type="button" class="btn btn-dark" id="btnNativeShare">📤 Share / Save to Google Drive / WhatsApp</button>
+      <button type="button" class="btn btn-outline" id="btnPrintSavePdf">🖨️ Print / Save as PDF</button>
+      <button type="button" class="btn btn-outline" id="btnCopyReportText">📋 Copy Poora Hisab Text</button>
+    </div>
+    <div id="printArea" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:12px;max-height:260px;overflow:auto;"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="safetyModal" style="z-index:3800;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🛡️ Data Safety &amp; Trash Vault</h3>
+      <button type="button" class="close-btn" data-close="safetyModal">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnDownloadJsonBackup">💾 Full Safe Backup (.JSON)</button>
+      <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+        📂 Restore Backup File
+        <input type="file" id="inpRestoreJson" accept=".json" style="display:none;">
+      </label>
+    </div>
+    <h4 style="margin:8px 0;font-size:13px;color:#b91c1c;">🗑️ Deleted Entries (Trash Vault — 1-Tap Restore)</h4>
+    <div id="trashList"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="adminModal" style="z-index:4500;">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔐 Owner / Admin Control Panel</h3>
+      <button type="button" class="close-btn" data-close="adminModal">✕</button>
+    </div>
+
+    <div id="adminPinGate">
+      <p id="adminPinPrompt" style="font-size:13px;font-weight:700;color:#064e3b;">Pehli baar: Apna 4–6 Digit Master Admin PIN Banayein:</p>
+      <div class="form-group">
+        <input type="password" inputmode="numeric" maxlength="6" id="adminPinInput" placeholder="****">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-primary" id="btnVerifyAdminPin">🔓 Unlock Admin Panel</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnResetAdminPin" style="display:none;">Reset PIN</button>
+      </div>
+    </div>
+
+    <div id="adminBody" style="display:none;">
+      <div style="background:#ecfdf5;border:1px solid #059669;padding:10px;border-radius:10px;margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;color:#065f46;">IS PHONE KA DEVICE ID: <span id="adminMyDevId"></span></div>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnActivateSelf">⚡ Is Phone Ko Direct Activate Karein</button>
+          <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="chkLockOnStartup"> 🔒 Startup Lock ON Rakhein
+          </label>
+        </div>
+      </div>
+
+      <h4 style="margin:8px 0;font-size:13px;">🔑 Naye Phone Ke Liye Anti-Forwarding Key Banayein</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>User / Shop Naam</label>
+          <input type="text" id="genUserName" placeholder="Jaise: Counter 2">
+        </div>
+        <div class="form-group">
+          <label>Unke Phone Ka Device ID *</label>
+          <input type="text" id="genTargetDevId" placeholder="DEV-XXXX-XXXX">
+        </div>
+        <div class="form-group">
+          <label>Validity</label>
+          <select id="genValidity">
+            <option value="30">1 Month (30 Days)</option>
+            <option value="365">1 Year (365 Days)</option>
+            <option value="3650" selected>Lifetime (10 Years)</option>
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;">
+          <button type="button" class="btn btn-dark" style="width:100%;" id="btnGenerateKey">⚡ Generate Key</button>
+        </div>
+      </div>
+
+      <div id="generatedKeyBox" style="display:none;background:#fffbeb;border:1.5px solid #d97706;padding:10px;border-radius:10px;margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;color:#92400e;">DEVICE-LOCKED KEY READY:</div>
+        <div id="generatedKeyVal" style="font-family:monospace;font-size:14px;font-weight:800;margin:6px 0;word-break:break-all;"></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyGenKey">📋 Copy Key</button>
+          <button type="button" class="btn btn-primary btn-sm" style="width:auto;" id="btnWaGenKey">📲 WhatsApp Par Bhejein</button>
+        </div>
+      </div>
+
+      <div id="issuedDevicesList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  var memStore = {};
+  function sGet(k, fallback) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v !== null ? JSON.parse(v) : (k in memStore ? memStore[k] : fallback);
+    } catch (e) {
+      return (k in memStore) ? memStore[k] : fallback;
+    }
+  }
+  function sSet(k, val) {
+    memStore[k] = val;
+    try {
+      window.localStorage.setItem(k, JSON.stringify(val));
+      window.localStorage.setItem(k + "_backup1", JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  var KEYS = {
+    ENTRIES: "gzc_entries_v7",
+    TRASH: "gzc_trash_v7",
+    INIT: "gzc_initialized_v7",
+    CURRENCY: "gzc_currency_v7",
+    DEV_ID: "gzc_device_id_v7",
+    ADMIN_PIN: "gzc_admin_pin_v7",
+    LOCK_ENABLED: "gzc_lock_enabled_v7",
+    LICENSE: "gzc_license_v7",
+    ISSUED: "gzc_issued_devices_v7"
+  };
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function getTodayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function getTimeStr() {
+    var d = new Date();
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+
+  var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  var todayStr = getTodayStr();
+  var selectedDate = todayStr;
+  var calYear = new Date().getFullYear();
+  var calMonth = new Date().getMonth();
+  var filterBySelectedDayOnly = false;
+
+  function getDeviceId() {
+    var id = sGet(KEYS.DEV_ID, null);
+    if (!id) {
+      var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      var p1 = "", p2 = "";
+      for (var i = 0; i < 4; i++) {
+        p1 += chars.charAt(Math.floor(Math.random() * chars.length));
+        p2 += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      id = "DEV-" + p1 + "-" + p2;
+      sSet(KEYS.DEV_ID, id);
+    }
+    return id;
+  }
+
+  function hashDeviceKey(devId, expTs) {
+    var raw = "GZC_SECRET_2026|" + devId.trim().toUpperCase() + "|" + expTs;
+    var h = 5381;
+    for (var i = 0; i < raw.length; i++) {
+      h = ((h << 5) + h) + raw.charCodeAt(i);
+      h = h & 0x7fffffff;
+    }
+    return h.toString(36).toUpperCase();
+  }
+
+  var entries = sGet(KEYS.ENTRIES, []);
+  var trash = sGet(KEYS.TRASH, []);
+  var isInit = sGet(KEYS.INIT, false);
+  if (!isInit && entries.length === 0) {
+    var ym = todayStr.slice(0, 8);
+    entries = [
+      { id: "e1", type: "udhar", name: "Ragu", amount: 14, date: todayStr, item: "2 Karak Chai, 1 Shawarma", time: "09:15", history: [] },
+      { id: "e2", type: "udhar", name: "Salman", amount: 22, date: todayStr, item: "1 Zinger Burger, 1 Fresh Juice", time: "10:30", history: [] },
+      { id: "e3", type: "jamma", name: "Ragu", amount: 10, date: todayStr, item: "Cash Jamma", time: "12:00", history: [] },
+      { id: "e4", type: "udhar", name: "Aamir", amount: 9, date: ym + "05", item: "2 Egg Paratha, 1 Karak", time: "19:20", history: [] },
+      { id: "e5", type: "udhar", name: "Qamar", amount: 18, date: ym + "03", item: "2 Chicken Shawarma, 2 Chai", time: "20:10", history: [] }
+    ];
+    sSet(KEYS.ENTRIES, entries);
+    sSet(KEYS.INIT, true);
+  }
+
+  var currency = sGet(KEYS.CURRENCY, "AED");
+  var currentType = "udhar";
+  var activeAzLetter = "ALL";
+  var selectedCustomerModalName = "";
+  var pendingDeleteId = null;
+  var currentExportBlob = null;
+  var currentExportFilename = "Green_Zone_Cafeteria.pdf";
+  var currentExportText = "";
+
+  function fmtMoney(n) {
+    var val = Number(n || 0).toFixed(2);
+    return currency === "INR" ? "₹ " + val : val + " AED";
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2600);
+  }
+
+  function saveAllData() {
+    sSet(KEYS.ENTRIES, entries);
+    sSet(KEYS.TRASH, trash);
+    sSet(KEYS.INIT, true);
+  }
+
+  function checkStartupLock() {
+    var devId = getDeviceId();
+    document.getElementById("lockDeviceId").textContent = devId;
+    document.getElementById("adminMyDevId").textContent = devId;
+    var lockEnabled = sGet(KEYS.LOCK_ENABLED, false);
+    document.getElementById("chkLockOnStartup").checked = !!lockEnabled;
+    if (!lockEnabled) {
+      document.getElementById("lockOverlay").classList.remove("open");
+      return;
+    }
+    var lic = sGet(KEYS.LICENSE, null);
+    if (lic && lic.devId === devId && lic.exp > Date.now() && !lic.blocked) {
+      document.getElementById("lockOverlay").classList.remove("open");
+    } else {
+      document.getElementById("lockOverlay").classList.add("open");
+    }
+  }
+
+  function renderCalendarGrid() {
+    var ymPrefix = calYear + "-" + pad2(calMonth + 1);
+    document.getElementById("calMonthLabel").textContent = MONTH_NAMES[calMonth] + " " + calYear;
+    document.getElementById("regMonthTitle").textContent = filterBySelectedDayOnly ? selectedDate : ymPrefix;
+
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    var dateEntryCounts = {};
+    entries.forEach(function(e) {
+      if (e.date.startsWith(ymPrefix)) {
+        dateEntryCounts[e.date] = (dateEntryCounts[e.date] || 0) + 1;
+      }
+    });
+
+    var html = "";
+    for (var i = 0; i < firstDay; i++) {
+      html += '<div class="cal-day empty"></div>';
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dStr = ymPrefix + "-" + pad2(d);
+      var cls = "cal-day";
+      if (dStr === todayStr) cls += " today";
+      if (dStr === selectedDate) cls += " selected";
+      var hasDot = dateEntryCounts[dStr] ? '<span class="cal-dot"></span>' : '';
+      html += '<button type="button" class="' + cls + '" data-cal-date="' + dStr + '">' + d + hasDot + '</button>';
+    }
+    document.getElementById("entryCalGrid").innerHTML = html;
+
+    var cnt = entries.filter(function(e) { return e.date === selectedDate; }).length;
+    document.getElementById("selectedDateDisplay").textContent = selectedDate;
+    document.getElementById("selectedDateCount").textContent = cnt + " Entries on this date";
+  }
+
+  function getCustomerStats() {
+    var map = {};
+    entries.forEach(function(e) {
+      var key = e.name.trim();
+      if (!map[key]) {
+        map[key] = { name: key, udhar: 0, jamma: 0, baki: 0, count: 0, lastDate: e.date };
+      }
+      if (e.type === "udhar") map[key].udhar += Number(e.amount);
+      else map[key].jamma += Number(e.amount);
+      map[key].baki = map[key].udhar - map[key].jamma;
+      map[key].count += 1;
+      if (e.date > map[key].lastDate) map[key].lastDate = e.date;
+    });
+    return Object.values(map);
+  }
+
+  function updateDatalist() {
+    var dl = document.getElementById("customerDatalist");
+    var names = Array.from(new Set(entries.map(function(e) { return e.name.trim(); }))).sort();
+    dl.innerHTML = names.map(function(n) { return '<option value="' + n.replace(/"/g, "&quot;") + '">'; }).join("");
+  }
+
+  function checkSameDayBanner() {
+    var name = document.getElementById("inpName").value.trim();
+    var banner = document.getElementById("sameDayBanner");
+    if (!name || !selectedDate) {
+      banner.classList.remove("show");
+      return null;
+    }
+    var match = entries.find(function(e) {
+      return e.name.trim().toLowerCase() === name.toLowerCase() && e.date === selectedDate && e.type === currentType;
+    });
+    if (match) {
+      document.getElementById("sameDayMsg").textContent =
+        "⚠️ " + match.name + " ki " + selectedDate + " ki " + (currentType === "udhar" ? "Udhar" : "Jamma") +
+        " entry pehle se hai (" + fmtMoney(match.amount) + (match.item ? " • " + match.item : "") + ").";
+      banner.classList.add("show");
+      return match;
+    } else {
+      banner.classList.remove("show");
+      return null;
+    }
+  }
+
+  function handleSaveEntry(mode) {
+    var name = document.getElementById("inpName").value.trim();
+    var amount = parseFloat(document.getElementById("inpAmount").value);
+    var item = document.getElementById("inpItem").value.trim();
+
+    if (!name) { showToast("⚠️ Customer ka naam likhein!"); return; }
+    if (isNaN(amount) || amount <= 0) { showToast("⚠️ Sahi paise (amount) likhein!"); return; }
+
+    var existing = entries.find(function(e) {
+      return e.name.trim().toLowerCase() === name.toLowerCase() && e.date === selectedDate && e.type === currentType;
+    });
+
+    if (existing && mode === "auto") {
+      checkSameDayBanner();
+      showToast("⚠️ Neeche 'Usi Date Mein Add' ya 'Alag Row' chunein!");
+      return;
+    }
+
+    if (existing && mode === "merge") {
+      var oldAmt = Number(existing.amount);
+      existing.history = existing.history || [];
+      existing.history.push({ at: todayStr + " " + getTimeStr(), prevAmount: oldAmt, prevItem: existing.item });
+      existing.amount = oldAmt + amount;
+      var addNote = fmtMoney(amount) + (item ? " (" + item + ")" : "") + " [" + getTimeStr() + "]";
+      existing.item = existing.item ? (existing.item + " + " + addNote) : addNote;
+      saveAllData();
+      showToast("✅ " + selectedDate + " ki entry mein add ho gaya!");
+    } else {
+      entries.unshift({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+        type: currentType,
+        name: name,
+        amount: amount,
+        date: selectedDate,
+        item: item,
+        time: getTimeStr(),
+        history: []
+      });
+      saveAllData();
+      showToast("✅ " + selectedDate + " mein entry save ho gayi!");
+    }
+
+    document.getElementById("inpAmount").value = "";
+    document.getElementById("inpItem").value = "";
+    document.getElementById("sameDayBanner").classList.remove("show");
+    renderAll();
+  }
+
+  function setEntryType(t) {
+    currentType = t;
+    document.getElementById("btnTypeUdhar").className = "type-btn" + (t === "udhar" ? " active-udhar" : "");
+    document.getElementById("btnTypeJamma").className = "type-btn" + (t === "jamma" ? " active-jamma" : "");
+    checkSameDayBanner();
+  }
+
+  function renderAzStrip() {
+    var strip = document.getElementById("azStrip");
+    var letters = ["ALL"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
+    var custs = getCustomerStats();
+    strip.innerHTML = letters.map(function(L) {
+      var cnt = L === "ALL" ? custs.length : custs.filter(function(c) { return c.name.toUpperCase().startsWith(L); }).length;
+      if (L !== "ALL" && cnt === 0) return "";
+      return '<button type="button" class="az-btn' + (activeAzLetter === L ? ' active' : '') + '" data-az="' + L + '">' + L + ' (' + cnt + ')</button>';
+    }).join("");
+  }
+
+  function renderSearchTab() {
+    renderAzStrip();
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    var sortBy = document.getElementById("sortOrderSelect").value;
+
+    var filteredEntries = entries.filter(function(e) {
+      if (activeAzLetter !== "ALL" && !e.name.toUpperCase().startsWith(activeAzLetter)) return false;
+      if (q) {
+        var hay = (e.name + " " + (e.item || "") + " " + e.date + " " + e.amount).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var calcBox = document.getElementById("liveCustomerCalc");
+    var allCusts = getCustomerStats();
+    var matchedCust = q ? allCusts.find(function(c) { return c.name.toLowerCase().indexOf(q) !== -1; }) : null;
+    if (matchedCust) {
+      var cEntries = entries.filter(function(e) { return e.name.toLowerCase() === matchedCust.name.toLowerCase(); })
+        .sort(function(a, b) { return a.date.localeCompare(b.date); });
+      var runBal = 0;
+      var rowsHtml = cEntries.map(function(e) {
+        runBal += (e.type === "udhar" ? Number(e.amount) : -Number(e.amount));
+        return '<div class="ledger-row ' + e.type + '">' +
+          '<div class="ledger-top">' +
+            '<span><strong>' + e.date + '</strong> • ' + (e.type === "udhar" ? "🔴 Udhar" : "🟢 Jamma") + '</span>' +
+            '<span class="ledger-amt ' + e.type + '">' + (e.type === "udhar" ? "+" : "-") + fmtMoney(e.amount) + '</span>' +
+          '</div>' +
+          (e.item ? '<div class="ledger-item">🛒 ' + e.item + '</div>' : '') +
+          '<div class="ledger-foot">' +
+            '<span>Running Baki: <strong>' + fmtMoney(runBal) + '</strong></span>' +
+            '<span>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-edit="' + e.id + '">✏️ Edit</button> ' +
+              '<button type="button" class="btn btn-outline btn-sm" data-del="' + e.id + '">🗑️</button>' +
+            '</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      calcBox.style.display = "block";
+      calcBox.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+          '<strong style="font-size:15px;color:#064e3b;">👤 ' + matchedCust.name + ' — Poora Hisab</strong>' +
+          '<button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-open-cust="' + matchedCust.name.replace(/"/g, "&quot;") + '">📁 Full File / PDF</button>' +
+        '</div>' +
+        '<div class="cust-stats">' +
+          '<div>🔴 Udhar Liya:<br><strong style="color:#b91c1c;">' + fmtMoney(matchedCust.udhar) + '</strong></div>' +
+          '<div>🟢 Jamma Kiya:<br><strong style="color:#047857;">' + fmtMoney(matchedCust.jamma) + '</strong></div>' +
+          '<div>⚖️ Net Baki:<br><strong>' + fmtMoney(matchedCust.baki) + '</strong></div>' +
+        '</div>' + rowsHtml;
+    } else {
+      calcBox.style.display = "none";
+    }
+
+    var custMap = {};
+    filteredEntries.forEach(function(e) {
+      if (!custMap[e.name]) custMap[e.name] = { name: e.name, udhar: 0, jamma: 0, baki: 0, items: [] };
+      if (e.type === "udhar") custMap[e.name].udhar += Number(e.amount);
+      else custMap[e.name].jamma += Number(e.amount);
+      custMap[e.name].baki = custMap[e.name].udhar - custMap[e.name].jamma;
+      custMap[e.name].items.push(e);
+    });
+    var custList = Object.values(custMap);
+    custList.sort(function(a, b) {
+      if (sortBy === "za") return b.name.localeCompare(a.name);
+      if (sortBy === "due") return b.baki - a.baki;
+      return a.name.localeCompare(b.name);
+    });
+
+    var container = document.getElementById("searchResultsContainer");
+    if (custList.length === 0) {
+      container.innerHTML = '<p style="text-align:center;color:#64748b;font-size:13px;padding:16px;">Koi entry nahi mili.</p>';
+      return;
+    }
+
+    container.innerHTML = custList.map(function(c) {
+      return '<div class="cust-card">' +
+        '<div class="cust-top">' +
+          '<div>' +
+            '<div class="cust-name" data-open-cust="' + c.name.replace(/"/g, "&quot;") + '">' + c.name + '</div>' +
+            '<div class="cust-meta">' + c.items.length + ' Entries</div>' +
+          '</div>' +
+          '<span class="badge-baki ' + (c.baki > 0 ? 'badge-due' : 'badge-clear') + '">Baki: ' + fmtMoney(c.baki) + '</span>' +
+        '</div>' +
+        '<div class="cust-stats">' +
+          '<div>🔴 Udhar: <strong>' + fmtMoney(c.udhar) + '</strong></div>' +
+          '<div>🟢 Jamma: <strong>' + fmtMoney(c.jamma) + '</strong></div>' +
+          '<div>⚖️ Net: <strong>' + fmtMoney(c.baki) + '</strong></div>' +
+        '</div>' +
+        '<div class="cust-actions">' +
+          '<button type="button" class="btn btn-outline btn-sm" data-quick-udhar="' + c.name.replace(/"/g, "&quot;") + '">+ Udhar</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-quick-jamma="' + c.name.replace(/"/g, "&quot;") + '">🟢 Jamma</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-open-cust="' + c.name.replace(/"/g, "&quot;") + '">📁 Details &amp; Edit</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderRegisterTab() {
+    var ymPrefix = calYear + "-" + pad2(calMonth + 1);
+    document.getElementById("regMonthTitle").textContent = filterBySelectedDayOnly ? selectedDate : ymPrefix;
+    var list = entries.filter(function(e) {
+      return filterBySelectedDayOnly ? (e.date === selectedDate) : e.date.startsWith(ymPrefix);
+    }).sort(function(a, b) { return a.date.localeCompare(b.date); });
+
+    var el = document.getElementById("registerList");
+    if (list.length === 0) {
+      el.innerHTML = '<p style="text-align:center;color:#64748b;font-size:13px;">Is tarikh/mahine ki koi entry nahi hai.</p>';
+      return;
+    }
+    el.innerHTML = list.map(function(e, idx) {
+      return '<div class="ledger-row ' + e.type + '">' +
+        '<div class="ledger-top">' +
+          '<span><strong>#' + (idx + 1) + ' • ' + e.name + '</strong> <small style="color:#64748b;">(' + e.date + ')</small></span>' +
+          '<span class="ledger-amt ' + e.type + '">' + (e.type === "udhar" ? "+" : "-") + fmtMoney(e.amount) + '</span>' +
+        '</div>' +
+        (e.item ? '<div class="ledger-item">🛒 ' + e.item + '</div>' : '') +
+        '<div class="ledger-foot">' +
+          '<span>' + (e.type === "udhar" ? "🔴 Udhar Diya" : "🟢 Paise Jamma") + '</span>' +
+          '<span>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-edit="' + e.id + '">✏️ Edit</button> ' +
+            '<button type="button" class="btn btn-outline btn-sm" data-del="' + e.id + '">🗑️ Del</button>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderAllCustomersTab() {
+    var custs = getCustomerStats().sort(function(a, b) { return a.name.localeCompare(b.name); });
+    document.getElementById("custCountLabel").textContent = custs.length + " Customers";
+    var el = document.getElementById("allCustomersList");
+    if (custs.length === 0) {
+      el.innerHTML = '<p style="text-align:center;color:#64748b;font-size:13px;">Abhi koi customer nahi hai.</p>';
+      return;
+    }
+    el.innerHTML = custs.map(function(c) {
+      return '<div class="cust-card">' +
+        '<div class="cust-top">' +
+          '<div>' +
+            '<div class="cust-name" data-open-cust="' + c.name.replace(/"/g, "&quot;") + '">' + c.name + '</div>' +
+            '<div class="cust-meta">Last Entry: ' + c.lastDate + ' • ' + c.count + ' Entries</div>' +
+          '</div>' +
+          '<span class="badge-baki ' + (c.baki > 0 ? 'badge-due' : 'badge-clear') + '">' + fmtMoney(c.baki) + '</span>' +
+        '</div>' +
+        '<div class="cust-actions" style="margin-top:8px;">' +
+          '<button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-open-cust="' + c.name.replace(/"/g, "&quot;") + '">📁 Open Monthly File &amp; PDF</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderAll() {
+    var totU = 0, totJ = 0;
+    entries.forEach(function(e) {
+      if (e.type === "udhar") totU += Number(e.amount);
+      else totJ += Number(e.amount);
+    });
+    document.getElementById("sumUdhar").textContent = fmtMoney(totU);
+    document.getElementById("sumJamma").textContent = fmtMoney(totJ);
+    document.getElementById("sumBaki").textContent = fmtMoney(totU - totJ);
+    document.getElementById("entryCountBadge").textContent = entries.length + " Entries";
+    document.getElementById("btnCurrencyToggle").textContent = currency;
+    document.querySelectorAll(".curLabel").forEach(function(el) { el.textContent = currency; });
+
+    renderCalendarGrid();
+    updateDatalist();
+    renderSearchTab();
+    renderRegisterTab();
+    renderAllCustomersTab();
+    if (selectedCustomerModalName && document.getElementById("customerModal").classList.contains("open")) {
+      openCustomerModal(selectedCustomerModalName);
+    }
+  }
+
+  function openCustomerModal(name) {
+    selectedCustomerModalName = name;
+    var list = entries.filter(function(e) { return e.name.toLowerCase() === name.toLowerCase(); })
+      .sort(function(a, b) { return a.date.localeCompare(b.date); });
+    var u = 0, j = 0;
+    list.forEach(function(e) { if (e.type === "udhar") u += Number(e.amount); else j += Number(e.amount); });
+    var baki = u - j;
+
+    document.getElementById("custModalTitle").textContent = "📁 " + name + " — Monthly File";
+    document.getElementById("custModalSummary").innerHTML =
+      '<div class="cust-stats">' +
+        '<div>🔴 Total Udhar:<br><strong style="color:#b91c1c;">' + fmtMoney(u) + '</strong></div>' +
+        '<div>🟢 Total Jamma:<br><strong style="color:#047857;">' + fmtMoney(j) + '</strong></div>' +
+        '<div>⚖️ Net Baki:<br><strong>' + fmtMoney(baki) + '</strong></div>' +
+      '</div>';
+
+    var run = 0;
+    document.getElementById("custModalLedger").innerHTML = list.map(function(e) {
+      run += (e.type === "udhar" ? Number(e.amount) : -Number(e.amount));
+      return '<div class="ledger-row ' + e.type + '">' +
+        '<div class="ledger-top">' +
+          '<span><strong>' + e.date + '</strong> • ' + (e.type === "udhar" ? "🔴 Udhar" : "🟢 Jamma") + '</span>' +
+          '<span class="ledger-amt ' + e.type + '">' + (e.type === "udhar" ? "+" : "-") + fmtMoney(e.amount) + '</span>' +
+        '</div>' +
+        (e.item ? '<div class="ledger-item">🛒 ' + e.item + '</div>' : '') +
+        '<div class="ledger-foot">' +
+          '<span>Balance: <strong>' + fmtMoney(run) + '</strong></span>' +
+          '<span>' +
+            '<button type="button" class="btn btn-outline btn-sm" data-edit="' + e.id + '">✏️ Edit</button> ' +
+            '<button type="button" class="btn btn-outline btn-sm" data-del="' + e.id + '">🗑️</button>' +
+          '</span>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("customerModal").classList.add("open");
+  }
+
+  var editTypeState = "udhar";
+  function setEditType(t) {
+    editTypeState = t;
+    document.getElementById("editTypeUdhar").className = "type-btn" + (t === "udhar" ? " active-udhar" : "");
+    document.getElementById("editTypeJamma").className = "type-btn" + (t === "jamma" ? " active-jamma" : "");
+  }
+  function openEditModal(id) {
+    var entry = entries.find(function(e) { return e.id === id; });
+    if (!entry) return;
+    document.getElementById("editEntryId").value = entry.id;
+    setEditType(entry.type);
+    document.getElementById("editName").value = entry.name;
+    document.getElementById("editAmount").value = entry.amount;
+    document.getElementById("editDate").value = entry.date;
+    document.getElementById("editItem").value = entry.item || "";
+    var hist = entry.history || [];
+    document.getElementById("editHistoryBox").innerHTML = hist.length
+      ? "<strong>📜 Edit History:</strong><br>" + hist.map(function(h) { return "• " + h.at + ": " + fmtMoney(h.prevAmount) + " (" + (h.prevItem || "-") + ")"; }).join("<br>")
+      : "📜 Abhi tak koi edit history nahi hai.";
+    document.getElementById("editModal").classList.add("open");
+  }
+
+  document.getElementById("editTypeUdhar").addEventListener("click", function() { setEditType("udhar"); });
+  document.getElementById("editTypeJamma").addEventListener("click", function() { setEditType("jamma"); });
+
+  document.getElementById("btnSaveEdit").addEventListener("click", function() {
+    var id = document.getElementById("editEntryId").value;
+    var entry = entries.find(function(e) { return e.id === id; });
+    if (!entry) return;
+    var newName = document.getElementById("editName").value.trim();
+    var newAmt = parseFloat(document.getElementById("editAmount").value);
+    var newDate = document.getElementById("editDate").value;
+    var newItem = document.getElementById("editItem").value.trim();
+    if (!newName || isNaN(newAmt) || newAmt <= 0) {
+      showToast("⚠️ Sahi naam aur paise bharein!");
+      return;
+    }
+    entry.history = entry.history || [];
+    entry.history.push({ at: todayStr + " " + getTimeStr(), prevAmount: entry.amount, prevItem: entry.item });
+    entry.type = editTypeState;
+    entry.name = newName;
+    entry.amount = newAmt;
+    entry.date = newDate;
+    entry.item = newItem;
+    saveAllData();
+    document.getElementById("editModal").classList.remove("open");
+    showToast("✅ Entry update ho gayi!");
+    renderAll();
+  });
+
+  function openDeleteModal(id) {
+    var entry = entries.find(function(e) { return e.id === id; });
+    if (!entry) return;
+    pendingDeleteId = id;
+    document.getElementById("deletePreviewBox").innerHTML =
+      "<strong>Customer:</strong> " + entry.name + "<br>" +
+      "<strong>Type:</strong> " + (entry.type === "udhar" ? "🔴 Udhar" : "🟢 Jamma") + "<br>" +
+      "<strong>Amount:</strong> " + fmtMoney(entry.amount) + "<br>" +
+      "<strong>Date:</strong> " + entry.date + "<br>" +
+      "<strong>Saman:</strong> " + (entry.item || "-");
+    document.getElementById("confirmDeleteCheck").checked = false;
+    document.getElementById("btnConfirmDelete").disabled = true;
+    document.getElementById("deleteModal").classList.add("open");
+  }
+
+  document.getElementById("confirmDeleteCheck").addEventListener("change", function() {
+    document.getElementById("btnConfirmDelete").disabled = !this.checked;
+  });
+
+  document.getElementById("btnConfirmDelete").addEventListener("click", function() {
+    if (!pendingDeleteId) return;
+    var idx = entries.findIndex(function(e) { return e.id === pendingDeleteId; });
+    if (idx !== -1) {
+      var removed = entries.splice(idx, 1)[0];
+      removed.deletedAt = todayStr + " " + getTimeStr();
+      trash.unshift(removed);
+      saveAllData();
+      showToast("🗑️ Entry Trash Vault mein bhej di gayi");
+    }
+    pendingDeleteId = null;
+    document.getElementById("deleteModal").classList.remove("open");
+    renderAll();
+  });
+
+  function buildBinaryPdfBlob(title, lines) {
+    var NL = String.fromCharCode(10);
+    function pdfEsc(s) {
+      return String(s).replace(/[^\x20-\x7E]/g, " ").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+    }
+    var contentLines = [
+      "BT",
+      "/F1 16 Tf",
+      "40 800 Td",
+      "(" + pdfEsc("GREEN ZONE CAFETERIA") + ") Tj",
+      "/F1 11 Tf",
+      "0 -20 Td",
+      "(" + pdfEsc(title) + ") Tj",
+      "0 -18 Td",
+      "(" + pdfEsc("--------------------------------------------------------------------") + ") Tj"
+    ];
+    var maxLines = Math.min(lines.length, 42);
+    for (var i = 0; i < maxLines; i++) {
+      contentLines.push("0 -16 Td");
+      contentLines.push("(" + pdfEsc(lines[i]) + ") Tj");
+    }
+    contentLines.push("ET");
+    var stream = contentLines.join(NL);
+
+    var objects = [];
+    objects.push("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj");
+    objects.push("2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj");
+    objects.push("3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj");
+    objects.push("4 0 obj << /Length " + stream.length + " >> stream" + NL + stream + NL + "endstream endobj");
+    objects.push("5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj");
+
+    var pdf = "%PDF-1.4" + NL;
+    var offsets = [0];
+    for (var j = 0; j < objects.length; j++) {
+      offsets.push(pdf.length);
+      pdf += objects[j] + NL;
+    }
+    var xrefPos = pdf.length;
+    pdf += "xref" + NL + "0 " + (objects.length + 1) + NL;
+    pdf += "0000000000 65535 f " + NL;
+    for (var k = 1; k < offsets.length; k++) {
+      pdf += String(offsets[k]).padStart(10, "0") + " 00000 n " + NL;
+    }
+    pdf += "trailer << /Size " + (objects.length + 1) + " /Root 1 0 R >>" + NL + "startxref" + NL + xrefPos + NL + "%%EOF";
+    return new Blob([pdf], { type: "application/pdf" });
+  }
+
+  function openExportModal(kind, custName) {
+    var NL = String.fromCharCode(10);
+    var mStr = calYear + "-" + pad2(calMonth + 1);
+    var targetList = custName
+      ? entries.filter(function(e) { return e.name.toLowerCase() === custName.toLowerCase(); })
+      : entries.filter(function(e) { return e.date.startsWith(mStr); });
+
+    targetList.sort(function(a, b) { return a.date.localeCompare(b.date); });
+    var totU = 0, totJ = 0;
+    targetList.forEach(function(e) { if (e.type === "udhar") totU += Number(e.amount); else totJ += Number(e.amount); });
+
+    var title = custName
+      ? ("Customer Statement: " + custName + " (" + mStr + ")")
+      : ("Monthly Register Statement (" + mStr + ")");
+
+    var textLines = targetList.map(function(e, i) {
+      return (i + 1) + ". " + e.date + " | " + e.name + " | " + (e.type === "udhar" ? "UDHAR +" : "JAMMA -") +
+        fmtMoney(e.amount) + (e.item ? " | " + e.item : "");
+    });
+    textLines.push("--------------------------------------------------------------------");
+    textLines.push("Total Udhar: " + fmtMoney(totU) + " | Total Jamma: " + fmtMoney(totJ) + " | Net Baki: " + fmtMoney(totU - totJ));
+
+    currentExportText = "GREEN ZONE CAFETERIA" + NL + title + NL + NL + textLines.join(NL);
+
+    if (kind === "pdf") {
+      currentExportFilename = custName
+        ? ("Green_Zone_Cafeteria_" + custName.replace(/\s+/g, "_") + "_" + mStr + ".pdf")
+        : ("Green_Zone_Cafeteria_Statement_" + mStr + ".pdf");
+      currentExportBlob = buildBinaryPdfBlob(title, textLines);
+      document.getElementById("exportModalTitle").textContent = "📄 PDF Statement Ready";
+    } else {
+      currentExportFilename = custName
+        ? ("Green_Zone_Cafeteria_" + custName.replace(/\s+/g, "_") + "_" + mStr + ".xls")
+        : ("Green_Zone_Cafeteria_Khata_" + mStr + ".xls");
+      var tableHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>' +
+        '<h3>Green Zone Cafeteria - ' + title + '</h3>' +
+        '<table border="1"><tr><th>#</th><th>Date</th><th>Customer</th><th>Type</th><th>Amount (' + currency + ')</th><th>Saman</th></tr>' +
+        targetList.map(function(e, i) {
+          return '<tr><td>' + (i + 1) + '</td><td>' + e.date + '</td><td>' + e.name + '</td><td>' + e.type.toUpperCase() + '</td><td>' + Number(e.amount).toFixed(2) + '</td><td>' + (e.item || '') + '</td></tr>';
+        }).join("") +
+        '<tr><td colspan="4"><strong>NET BAKI</strong></td><td colspan="2"><strong>' + fmtMoney(totU - totJ) + '</strong></td></tr>' +
+        '</table></body></html>';
+      currentExportBlob = new Blob([tableHtml], { type: "application/vnd.ms-excel" });
+      document.getElementById("exportModalTitle").textContent = "📊 Excel File Ready (" + currentExportFilename + ")";
+    }
+
+    var url = URL.createObjectURL(currentExportBlob);
+    var dl = document.getElementById("directDownloadLink");
+    dl.href = url;
+    dl.download = currentExportFilename;
+    dl.textContent = "⬇️ Download " + currentExportFilename;
+
+    document.getElementById("printArea").innerHTML =
+      '<div style="font-weight:800;font-size:15px;color:#064e3b;">GREEN ZONE CAFETERIA</div>' +
+      '<div style="font-size:12px;color:#475569;margin-bottom:8px;">' + title + '</div>' +
+      '<pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;">' + textLines.join(NL) + '</pre>';
+
+    document.getElementById("exportModal").classList.add("open");
+  }
+
+  document.getElementById("btnNativeShare").addEventListener("click", function() {
+    if (navigator.share && currentExportBlob) {
+      var file = new File([currentExportBlob], currentExportFilename, { type: currentExportBlob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ title: currentExportFilename, files: [file] }).catch(function() {});
+        return;
+      }
+      navigator.share({ title: currentExportFilename, text: currentExportText }).catch(function() {});
+    } else {
+      showToast("📋 Copy button ya Download button use karein!");
+    }
+  });
+
+  document.getElementById("btnPrintSavePdf").addEventListener("click", function() { window.print(); });
+  document.getElementById("btnCopyReportText").addEventListener("click", function() {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(currentExportText).then(function() { showToast("✅ Hisab copy ho gaya!"); });
+    }
+  });
+
+  function openSafetyModal() {
+    var tl = document.getElementById("trashList");
+    if (trash.length === 0) {
+      tl.innerHTML = '<p style="font-size:12px;color:#64748b;">Trash Vault khali hai.</p>';
+    } else {
+      tl.innerHTML = trash.map(function(t) {
+        return '<div class="ledger-row">' +
+          '<div class="ledger-top"><strong>' + t.name + ' (' + t.date + ')</strong><span>' + fmtMoney(t.amount) + '</span></div>' +
+          '<div style="font-size:11px;color:#64748b;">Deleted: ' + (t.deletedAt || '') + ' • ' + (t.item || '') + '</div>' +
+          '<button type="button" class="btn btn-primary btn-sm" style="width:auto;margin-top:6px;" data-restore="' + t.id + '">♻️ Wapas Restore Karein</button>' +
+        '</div>';
+      }).join("");
+    }
+    document.getElementById("safetyModal").classList.add("open");
+  }
+
+  document.getElementById("btnDownloadJsonBackup").addEventListener("click", function() {
+    var data = JSON.stringify({ app: "Green Zone Cafeteria", exportedAt: new Date().toISOString(), entries: entries, trash: trash }, null, 2);
+    var blob = new Blob([data], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Green_Zone_Cafeteria_Backup_" + todayStr + ".json";
+    a.click();
+    showToast("✅ Full JSON Backup download ho gaya!");
+  });
+
+  document.getElementById("inpRestoreJson").addEventListener("change", function(ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var parsed = JSON.parse(reader.result);
+        if (Array.isArray(parsed.entries)) {
+          entries = parsed.entries;
+          trash = parsed.trash || [];
+          saveAllData();
+          renderAll();
+          openSafetyModal();
+          showToast("✅ Backup restore ho gaya!");
+        }
+      } catch (err) { showToast("⚠️ Galat backup file!"); }
+    };
+    reader.readAsText(f);
+  });
+
+  function openAdminModal() {
+    var savedPin = sGet(KEYS.ADMIN_PIN, null);
+    document.getElementById("adminPinGate").style.display = "block";
+    document.getElementById("adminBody").style.display = "none";
+    document.getElementById("adminPinInput").value = "";
+    if (!savedPin) {
+      document.getElementById("adminPinPrompt").textContent = "Pehli baar: Apna 4–6 Digit Master Admin PIN Banayein:";
+      document.getElementById("btnVerifyAdminPin").textContent = "💾 Save PIN & Open Admin";
+      document.getElementById("btnResetAdminPin").style.display = "none";
+    } else {
+      document.getElementById("adminPinPrompt").textContent = "Master Admin PIN Daalein:";
+      document.getElementById("btnVerifyAdminPin").textContent = "🔓 Unlock Admin Panel";
+      document.getElementById("btnResetAdminPin").style.display = "inline-flex";
+    }
+    document.getElementById("adminModal").classList.add("open");
+  }
+
+  document.getElementById("btnVerifyAdminPin").addEventListener("click", function() {
+    var val = document.getElementById("adminPinInput").value.trim();
+    if (val.length < 4) { showToast("⚠️ Kam se kam 4 digit ka PIN daalein!"); return; }
+    var savedPin = sGet(KEYS.ADMIN_PIN, null);
+    if (!savedPin) {
+      sSet(KEYS.ADMIN_PIN, val);
+      showToast("✅ Master Admin PIN set ho gaya!");
+    } else if (val !== savedPin) {
+      showToast("❌ Galat Admin PIN!");
+      return;
+    }
+    document.getElementById("adminPinGate").style.display = "none";
+    document.getElementById("adminBody").style.display = "block";
+    renderIssuedDevices();
+  });
+
+  document.getElementById("btnResetAdminPin").addEventListener("click", function() {
+    sSet(KEYS.ADMIN_PIN, null);
+    openAdminModal();
+    showToast("🔄 Naya Admin PIN set karein");
+  });
+
+  document.getElementById("chkLockOnStartup").addEventListener("change", function() {
+    sSet(KEYS.LOCK_ENABLED, this.checked);
+    showToast(this.checked ? "🔒 Startup Lock ON (Client Device Mode)" : "🔓 Startup Lock OFF (Owner Direct Mode)");
+  });
+
+  document.getElementById("btnActivateSelf").addEventListener("click", function() {
+    var devId = getDeviceId();
+    var exp = Date.now() + 3650 * 86400000;
+    sSet(KEYS.LICENSE, { devId: devId, exp: exp, blocked: false });
+    document.getElementById("lockOverlay").classList.remove("open");
+    showToast("✅ Yeh phone activate ho gaya!");
+  });
+
+  document.getElementById("btnGenerateKey").addEventListener("click", function() {
+    var uName = document.getElementById("genUserName").value.trim() || "Client Phone";
+    var targetId = document.getElementById("genTargetDevId").value.trim().toUpperCase();
+    var days = parseInt(document.getElementById("genValidity").value, 10) || 365;
+    if (!targetId.startsWith("DEV-")) {
+      showToast("⚠️ Sahi Device ID daalein (DEV-XXXX-XXXX)");
+      return;
+    }
+    var exp = Date.now() + days * 86400000;
+    var sig = hashDeviceKey(targetId, exp);
+    var keyStr = "GZC-" + targetId.replace("DEV-", "") + "-" + exp.toString(36).toUpperCase() + "-" + sig;
+
+    var issued = sGet(KEYS.ISSUED, []);
+    issued.unshift({ name: uName, devId: targetId, key: keyStr, exp: exp, blocked: false });
+    sSet(KEYS.ISSUED, issued);
+
+    document.getElementById("generatedKeyVal").textContent = keyStr;
+    document.getElementById("generatedKeyBox").style.display = "block";
+    renderIssuedDevices();
+    showToast("✅ Device-Locked Key ban gayi!");
+  });
+
+  function renderIssuedDevices() {
+    var issued = sGet(KEYS.ISSUED, []);
+    var el = document.getElementById("issuedDevicesList");
+    if (issued.length === 0) {
+      el.innerHTML = '<p style="font-size:11px;color:#64748b;">Abhi tak kisi doosre phone ki key nahi banayi gayi.</p>';
+      return;
+    }
+    el.innerHTML = issued.map(function(d, idx) {
+      return '<div class="cust-card" style="padding:8px;">' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;">' +
+          '<strong>' + d.name + ' (' + d.devId + ')</strong>' +
+          '<span style="color:' + (d.blocked ? '#b91c1c' : '#047857') + ';font-weight:800;">' + (d.blocked ? '⛔ BAND' : '🟢 CHALU') + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px;">' +
+          '<button type="button" class="btn btn-outline btn-sm" data-toggle-block="' + idx + '">' + (d.blocked ? '🟢 Chalu Karein' : '⛔ Band Karein') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  document.getElementById("btnActivateKey").addEventListener("click", function() {
+    var key = document.getElementById("activationKeyInput").value.trim().toUpperCase();
+    var parts = key.split("-");
+    if (parts.length !== 5 || parts[0] !== "GZC") {
+      showToast("❌ Invalid Key! Key GZC- se shuru honi chahiye.");
+      return;
+    }
+    var devId = getDeviceId();
+    var keyDev = "DEV-" + parts[1] + "-" + parts[2];
+    if (keyDev !== devId) {
+      showToast("🚫 Security Alert: Yeh key kisi aur phone ke liye bani hai!");
+      return;
+    }
+    var exp = parseInt(parts[3], 36);
+    var expectedSig = hashDeviceKey(devId, exp);
+    if (parts[4] !== expectedSig) {
+      showToast("❌ Invalid Key Signature!");
+      return;
+    }
+    if (Date.now() > exp) {
+      showToast("⏰ Key expire ho chuki hai! Admin se renewal lein.");
+      return;
+    }
+    sSet(KEYS.LICENSE, { devId: devId, exp: exp, blocked: false });
+    document.getElementById("lockOverlay").classList.remove("open");
+    showToast("✅ Phone Activated!");
+  });
+
+  document.getElementById("btnPrevMonth").addEventListener("click", function() {
+    calMonth -= 1;
+    if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+    selectedDate = calYear + "-" + pad2(calMonth + 1) + "-01";
+    filterBySelectedDayOnly = false;
+    renderAll();
+  });
+  document.getElementById("btnNextMonth").addEventListener("click", function() {
+    calMonth += 1;
+    if (calMonth > 11) { calMonth = 0; calYear += 1; }
+    selectedDate = calYear + "-" + pad2(calMonth + 1) + "-01";
+    filterBySelectedDayOnly = false;
+    renderAll();
+  });
+  document.getElementById("btnShowAllMonthEntries").addEventListener("click", function() {
+    filterBySelectedDayOnly = false;
+    renderRegisterTab();
+    showToast("📋 Poore mahine ka hisab dikh raha hai");
+  });
+
+  document.getElementById("btnTypeUdhar").addEventListener("click", function() { setEntryType("udhar"); });
+  document.getElementById("btnTypeJamma").addEventListener("click", function() { setEntryType("jamma"); });
+  document.getElementById("inpName").addEventListener("input", checkSameDayBanner);
+  document.getElementById("btnSaveEntry").addEventListener("click", function() { handleSaveEntry("auto"); });
+  document.getElementById("btnMergeSave").addEventListener("click", function() { handleSaveEntry("merge"); });
+  document.getElementById("btnSeparateSave").addEventListener("click", function() { handleSaveEntry("separate"); });
+
+  document.getElementById("btnCurrencyToggle").addEventListener("click", function() {
+    currency = currency === "AED" ? "INR" : "AED";
+    sSet(KEYS.CURRENCY, currency);
+    renderAll();
+    showToast("Currency: " + currency);
+  });
+
+  document.getElementById("btnMonthlyPdf").addEventListener("click", function() { openExportModal("pdf"); });
+  document.getElementById("btnMonthlyExcel").addEventListener("click", function() { openExportModal("excel"); });
+  document.getElementById("btnRegPdf").addEventListener("click", function() { openExportModal("pdf"); });
+  document.getElementById("btnRegExcel").addEventListener("click", function() { openExportModal("excel"); });
+  document.getElementById("btnMonthComplete").addEventListener("click", function() { openExportModal("excel"); });
+  document.getElementById("btnSafetyVault").addEventListener("click", openSafetyModal);
+  document.getElementById("btnOpenAdmin").addEventListener("click", openAdminModal);
+  document.getElementById("btnOpenAdminFromLock").addEventListener("click", openAdminModal);
+
+  document.getElementById("btnCustPdf").addEventListener("click", function() { openExportModal("pdf", selectedCustomerModalName); });
+  document.getElementById("btnCustExcel").addEventListener("click", function() { openExportModal("excel", selectedCustomerModalName); });
+  document.getElementById("btnCustWa").addEventListener("click", function() {
+    openExportModal("pdf", selectedCustomerModalName);
+    window.open("https://wa.me/?text=" + encodeURIComponent(currentExportText), "_blank");
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderSearchTab);
+  document.getElementById("sortOrderSelect").addEventListener("change", renderSearchTab);
+
+  document.addEventListener("click", function(ev) {
+    var target = ev.target.closest("button, .cust-name");
+    if (!target) return;
+
+    if (target.dataset.calDate) {
+      selectedDate = target.dataset.calDate;
+      filterBySelectedDayOnly = true;
+      checkSameDayBanner();
+      renderCalendarGrid();
+      renderRegisterTab();
+      document.getElementById("inpName").focus();
+      showToast("📅 Date Selected: " + selectedDate);
+      return;
+    }
+    if (target.dataset.close) {
+      document.getElementById(target.dataset.close).classList.remove("open");
+      return;
+    }
+    if (target.dataset.tab) {
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      target.classList.add("active");
+      ["searchTab", "registerTab", "customersTab"].forEach(function(tid) {
+        document.getElementById(tid).style.display = (tid === target.dataset.tab) ? "block" : "none";
+      });
+      return;
+    }
+    if (target.dataset.az) {
+      activeAzLetter = target.dataset.az;
+      renderSearchTab();
+      return;
+    }
+    if (target.dataset.openCust) {
+      openCustomerModal(target.dataset.openCust);
+      return;
+    }
+    if (target.dataset.quickUdhar) {
+      setEntryType("udhar");
+      document.getElementById("inpName").value = target.dataset.quickUdhar;
+      document.getElementById("inpAmount").focus();
+      checkSameDayBanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (target.dataset.quickJamma) {
+      setEntryType("jamma");
+      document.getElementById("inpName").value = target.dataset.quickJamma;
+      document.getElementById("inpAmount").focus();
+      checkSameDayBanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (target.dataset.edit) {
+      openEditModal(target.dataset.edit);
+      return;
+    }
+    if (target.dataset.del) {
+      openDeleteModal(target.dataset.del);
+      return;
+    }
+    if (target.dataset.restore) {
+      var rid = target.dataset.restore;
+      var idx = trash.findIndex(function(x) { return x.id === rid; });
+      if (idx !== -1) {
+        var item = trash.splice(idx, 1)[0];
+        delete item.deletedAt;
+        entries.unshift(item);
+        saveAllData();
+        renderAll();
+        openSafetyModal();
+        showToast("♻️ Entry wapas restore ho gayi!");
+      }
+      return;
+    }
+    if (target.dataset.toggleBlock !== undefined) {
+      var bIdx = parseInt(target.dataset.toggleBlock, 10);
+      var issued = sGet(KEYS.ISSUED, []);
+      if (issued[bIdx]) {
+        issued[bIdx].blocked = !issued[bIdx].blocked;
+        sSet(KEYS.ISSUED, issued);
+        renderIssuedDevices();
+        showToast(issued[bIdx].blocked ? "⛔ App band kar diya gaya!" : "🟢 App chalu kar diya gaya!");
+      }
+    }
+  });
+
+  document.getElementById("btnCopyDevId").addEventListener("click", function() {
+    if (navigator.clipboard) navigator.clipboard.writeText(getDeviceId()).then(function() { showToast("📋 Device ID Copied!"); });
+  });
+  document.getElementById("btnWaDevId").addEventListener("click", function() {
+    var NL = String.fromCharCode(10);
+    window.open("https://wa.me/?text=" + encodeURIComponent("Green Zone Cafeteria App Activation Request" + NL + "Device ID: " + getDeviceId()), "_blank");
+  });
+  document.getElementById("btnCopyGenKey").addEventListener("click", function() {
+    var k = document.getElementById("generatedKeyVal").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(k).then(function() { showToast("📋 Key Copied!"); });
+  });
+  document.getElementById("btnWaGenKey").addEventListener("click", function() {
+    var NL = String.fromCharCode(10);
+    var k = document.getElementById("generatedKeyVal").textContent;
+    window.open("https://wa.me/?text=" + encodeURIComponent("Green Zone Cafeteria Activation Key:" + NL + k), "_blank");
+  });
+
+  checkStartupLock();
+  renderAll();
+})();
+</script>
+</body>
+</html>
